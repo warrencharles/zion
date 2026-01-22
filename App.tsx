@@ -13,6 +13,7 @@ import AdminDashboard from './components/AdminDashboard';
 import AdminLogin from './components/AdminLogin';
 import ProductDetailView from './components/ProductDetailView';
 import PaymentModal from './components/PaymentModal';
+import Footer from './components/Footer';
 
 const App: React.FC = () => {
   const [allProducts, setAllProducts] = useState<Product[]>(INITIAL_PRODUCTS);
@@ -259,6 +260,8 @@ const App: React.FC = () => {
           ))}
         </div>
       </main>
+
+      <Footer />
 
       <CartSidebar 
         isOpen={isCartOpen} 

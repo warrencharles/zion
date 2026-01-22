@@ -2,8 +2,17 @@
 import { Category, Product } from './types';
 
 export const PHONE_NUMBER = '255766606080';
+export const DISPLAY_PHONE = '0766 606 080';
 export const CURRENCY = 'TZS';
 export const DELIVERY_FEE = 3000;
+
+export const SOCIAL_LINKS = {
+  instagram: 'https://www.instagram.com/zion_bakery_mbeya/',
+  tiktok: 'https://www.tiktok.com/@zionbakerytz',
+  maps: 'https://maps.app.goo.gl/9tMFS2X9jR8sQN4R9'
+};
+
+export const BUSINESS_HOURS = 'Daily: 8:00 AM – 10:00 PM';
 
 export const PRODUCTS: Product[] = [
   // CAKES
