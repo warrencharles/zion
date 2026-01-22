@@ -106,7 +106,7 @@ const AdminDashboard: React.FC<Props> = ({
         </div>
       </nav>
 
-      {/* 2. MOBILE SIDE PANEL (DRAWER) */}
+      {/* 2. MOBILE SIDE PANEL (DRAWER) - Side navigation for mobile */}
       <div 
         className={`fixed inset-0 z-[100] transition-opacity duration-300 ${isMobileMenuOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
       >
@@ -125,7 +125,7 @@ const AdminDashboard: React.FC<Props> = ({
               </button>
             </div>
             
-            <div className="flex-1 p-4 space-y-2">
+            <div className="flex-1 p-4 space-y-2 overflow-y-auto">
               {navItems.map(tab => (
                 <button
                   key={tab}
@@ -159,7 +159,7 @@ const AdminDashboard: React.FC<Props> = ({
         </div>
       </div>
 
-      <main className="flex-1 p-4 md:p-8 max-w-7xl mx-auto w-full space-y-8">
+      <main className="flex-1 p-4 md:p-8 max-w-7xl mx-auto w-full space-y-8 overflow-y-auto">
         
         {/* Intelligence / Analytics Row */}
         <section className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
@@ -183,7 +183,7 @@ const AdminDashboard: React.FC<Props> = ({
 
         {/* Tab Content */}
         {activeTab === 'orders' && (
-          <div className="space-y-6">
+          <div className="space-y-6 animate-in fade-in duration-300">
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
               <h2 className="text-2xl font-black text-slate-900 tracking-tight">Orders Registry</h2>
               <div className="flex gap-1.5 overflow-x-auto no-scrollbar w-full sm:w-auto pb-2 sm:pb-0">
@@ -260,7 +260,7 @@ const AdminDashboard: React.FC<Props> = ({
         )}
 
         {activeTab === 'products' && (
-          <div className="space-y-6">
+          <div className="space-y-6 animate-in fade-in duration-300">
             <div className="flex justify-between items-center">
               <h2 className="text-2xl font-black text-slate-900 tracking-tight">Inventory</h2>
               <button 
@@ -275,10 +275,10 @@ const AdminDashboard: React.FC<Props> = ({
                <table className="w-full text-left">
                   <thead className="bg-slate-50 border-b border-slate-100">
                     <tr>
-                      <th className="px-6 py-4 text-[9px] font-black text-slate-400 uppercase">Product</th>
-                      <th className="px-6 py-4 text-[9px] font-black text-slate-400 uppercase text-center">Category</th>
-                      <th className="px-6 py-4 text-[9px] font-black text-slate-400 uppercase text-center">Price</th>
-                      <th className="px-6 py-4 text-[9px] font-black text-slate-400 uppercase text-right">Action</th>
+                      <th className="px-6 py-4 text-[9px] font-black text-slate-400 uppercase tracking-widest">Product</th>
+                      <th className="px-6 py-4 text-[9px] font-black text-slate-400 uppercase tracking-widest text-center">Category</th>
+                      <th className="px-6 py-4 text-[9px] font-black text-slate-400 uppercase tracking-widest text-center">Price</th>
+                      <th className="px-6 py-4 text-[9px] font-black text-slate-400 uppercase tracking-widest text-right">Action</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-50">
@@ -313,24 +313,30 @@ const AdminDashboard: React.FC<Props> = ({
         )}
 
         {activeTab === 'logs' && currentAdmin.role === 'super' && (
-          <div className="space-y-6">
-            <h2 className="text-2xl font-black text-slate-900 tracking-tight">Activity Stream</h2>
+          <div className="space-y-6 animate-in fade-in duration-300">
+            <h2 className="text-2xl font-black text-slate-900 tracking-tight">System Activity</h2>
             <div className="bg-white rounded-3xl border border-slate-100 shadow-sm overflow-hidden">
                <div className="divide-y divide-slate-50">
                  {activities.length === 0 ? (
-                   <div className="p-20 text-center text-slate-300 italic">No system activities recorded yet.</div>
+                   <div className="p-24 text-center">
+                      <div className="w-20 h-20 bg-slate-50 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i className="fa-solid fa-bolt-lightning text-slate-200 text-3xl"></i>
+                      </div>
+                      <h3 className="text-slate-800 font-bold mb-1">No activities recorded</h3>
+                      <p className="text-slate-400 text-sm">System events will appear here as they happen.</p>
+                   </div>
                  ) : (
                    activities.map(log => (
-                     <div key={log.id} className="p-6 flex items-start gap-4 hover:bg-slate-50 transition-colors">
-                        <div className="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center text-slate-400">
-                           <i className="fa-solid fa-fingerprint text-xs"></i>
+                     <div key={log.id} className="p-6 flex items-start gap-5 hover:bg-slate-50 transition-colors group">
+                        <div className="w-10 h-10 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-400 group-hover:text-[#cc0000] transition-colors">
+                           <i className="fa-solid fa-clock-rotate-left text-xs"></i>
                         </div>
                         <div className="flex-1">
                            <div className="flex justify-between items-start mb-1">
                               <p className="text-sm font-bold text-slate-800">{log.action}</p>
-                              <span className="text-[9px] font-black text-slate-400 uppercase">{new Date(log.timestamp).toLocaleTimeString()}</span>
+                              <span className="text-[10px] font-black text-slate-300 uppercase tracking-widest">{new Date(log.timestamp).toLocaleTimeString()}</span>
                            </div>
-                           <p className="text-xs text-slate-500">Performed by <span className="text-[#cc0000] font-black">{log.adminName}</span> • REF: {log.targetId}</p>
+                           <p className="text-xs text-slate-500">By <span className="font-black text-slate-900">{log.adminName}</span> • REF: {log.targetId}</p>
                         </div>
                      </div>
                    ))
@@ -341,29 +347,27 @@ const AdminDashboard: React.FC<Props> = ({
         )}
 
         {activeTab === 'admins' && currentAdmin.role === 'super' && (
-          <div className="space-y-6">
+          <div className="space-y-6 animate-in fade-in duration-300">
             <div className="flex justify-between items-center">
-              <h2 className="text-2xl font-black text-slate-900 tracking-tight">Staff Control</h2>
+              <h2 className="text-2xl font-black text-slate-900 tracking-tight">Staff Management</h2>
               <button 
-                onClick={() => alert('New admin invitation system pending setup.')}
+                onClick={() => alert('Invite system under construction.')}
                 className="px-4 py-2.5 bg-slate-900 text-white rounded-xl font-black text-[10px] uppercase tracking-widest shadow-lg active:scale-95 transition-all flex items-center gap-2"
               >
-                <i className="fa-solid fa-user-plus"></i> Invite Staff
+                <i className="fa-solid fa-plus"></i> New Staff
               </button>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {admins.map(admin => (
-                <div key={admin.id} className="bg-white rounded-3xl p-6 border border-slate-100 shadow-sm flex items-center gap-4">
-                   <div className={`w-14 h-14 rounded-2xl flex items-center justify-center text-white shadow-md ${admin.role === 'super' ? 'bg-[#cc0000]' : 'bg-slate-900'}`}>
-                      <i className={`fa-solid ${admin.role === 'super' ? 'fa-crown' : 'fa-user-tag'} text-xl`}></i>
+                <div key={admin.id} className="bg-white rounded-3xl p-6 border border-slate-100 shadow-sm hover:shadow-md transition-all flex flex-col items-center text-center">
+                   <div className={`w-16 h-16 rounded-2xl flex items-center justify-center text-white shadow-xl mb-4 ${admin.role === 'super' ? 'bg-[#cc0000]' : 'bg-slate-800'}`}>
+                      <i className={`fa-solid ${admin.role === 'super' ? 'fa-shield-halved' : 'fa-user-tie'} text-2xl`}></i>
                    </div>
-                   <div>
-                      <h4 className="font-black text-slate-900 text-sm tracking-tight">{admin.name}</h4>
-                      <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">@{admin.username} • {admin.role}</p>
-                      <div className="flex items-center gap-1 mt-2 text-[8px] font-bold text-emerald-500">
-                         <div className="w-1 h-1 rounded-full bg-emerald-500 animate-pulse"></div>
-                         Active
-                      </div>
+                   <h4 className="font-black text-slate-900 tracking-tight mb-1">{admin.name}</h4>
+                   <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-4">@{admin.username}</p>
+                   <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-slate-50 border border-slate-100 text-[9px] font-black uppercase text-slate-500">
+                      <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></div>
+                      {admin.role} ROLE
                    </div>
                 </div>
               ))}
