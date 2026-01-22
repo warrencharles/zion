@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zion Bakery Mbeya</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      scroll-behavior: smooth;
+    }
+    .font-serif {
+      font-family: 'Playfair Display', serif;
+    }
+    .glass {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    .btn-3d {
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 4px 0 0 rgba(0,0,0,0.1);
+    }
+    .btn-3d:active {
+      transform: translateY(2px);
+      box-shadow: inset 2px 2px 5px rgba(0,0,0,0.2);
+    }
+    .btn-3d-red {
+      box-shadow: 0 4px 0 0 #990000;
+    }
+    .btn-3d-red:active {
+      transform: translateY(4px);
+      box-shadow: 0 0px 0 0 #990000;
+    }
+    .animate-float {
+      animation: float 4s ease-in-out infinite;
+    }
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-15px); }
+      100% { transform: translateY(0px); }
+    }
+    @keyframes pulse-subtle {
+      0% { box-shadow: 0 0 0 0 rgba(204, 0, 0, 0.4); }
+      70% { box-shadow: 0 0 0 10px rgba(204, 0, 0, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(204, 0, 0, 0); }
+    }
+    .animate-pulse-subtle {
+      animation: pulse-subtle 2s infinite;
+    }
+    @keyframes fly-to-cart {
+      0% { transform: scale(1) translate(0, 0); opacity: 1; }
+      20% { transform: scale(1.5) translate(0, -20px); opacity: 1; }
+      100% { transform: scale(0.2) translate(var(--target-x), var(--target-y)); opacity: 0; }
+    }
+    .animate-fly-to-cart {
+      animation: fly-to-cart 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/"
+  }
+}
+</script>
+</head>
+<body class="bg-[#FDFCFB] text-slate-800">
+  <div id="root"></div>
+</body>
+</html>

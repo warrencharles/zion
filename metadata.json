@@ -1,0 +1,7 @@
+{
+  "name": "Zion Bakery Mbeya Ordering System",
+  "description": "A premium, modern 3D ordering platform for Zion Bakery Mbeya, featuring a wide range of cakes, pizzas, burgers, and juices with WhatsApp integration.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}
