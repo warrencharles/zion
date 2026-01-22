@@ -28,7 +28,6 @@ const AdminDashboard: React.FC<Props> = ({
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
 
-  // Stats Calculations
   const stats = useMemo(() => {
     const totalRevenue = orders.reduce((sum, o) => o.status !== 'cancelled' ? sum + o.total : sum, 0);
     const pendingOrders = orders.filter(o => o.status === 'pending').length;
@@ -68,7 +67,6 @@ const AdminDashboard: React.FC<Props> = ({
       {/* 1. TOP NAVIGATION */}
       <nav className="h-20 bg-white border-b border-slate-200 px-4 md:px-8 flex items-center justify-between shadow-sm sticky top-0 z-50">
         <div className="flex items-center gap-3">
-          {/* Hamburger Menu for Mobile */}
           <button 
             onClick={() => setIsMobileMenuOpen(true)}
             className="md:hidden w-10 h-10 flex items-center justify-center text-slate-600 hover:bg-slate-50 rounded-lg transition-colors"
@@ -80,12 +78,11 @@ const AdminDashboard: React.FC<Props> = ({
             <i className="fa-solid fa-crown text-sm"></i>
           </div>
           <div className="hidden sm:block">
-            <h1 className="font-black text-lg text-slate-900 tracking-tight leading-none mb-1 uppercase">Zion Admin</h1>
-            <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{currentAdmin.name}</p>
+            <h1 className="font-black text-lg text-slate-900 tracking-tight leading-none mb-1 uppercase tracking-tighter">Zion Admin</h1>
+            <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest leading-none">{currentAdmin.name}</p>
           </div>
         </div>
 
-        {/* Desktop Tabs */}
         <div className="hidden md:flex bg-slate-100 p-1 rounded-xl gap-1">
           {navItems.map(tab => (
             <button
@@ -106,7 +103,7 @@ const AdminDashboard: React.FC<Props> = ({
         </div>
       </nav>
 
-      {/* 2. MOBILE SIDE PANEL (DRAWER) - Side navigation for mobile */}
+      {/* 2. MOBILE SIDE PANEL NAVIGATION */}
       <div 
         className={`fixed inset-0 z-[100] transition-opacity duration-300 ${isMobileMenuOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
       >
@@ -114,78 +111,73 @@ const AdminDashboard: React.FC<Props> = ({
         <div className={`absolute top-0 left-0 h-full w-[280px] bg-white shadow-2xl transition-transform duration-300 ease-out transform ${isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full'}`}>
           <div className="flex flex-col h-full">
             <div className="p-6 border-b border-slate-100 flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                 <div className="w-8 h-8 bg-[#cc0000] rounded-lg flex items-center justify-center text-white">
-                    <i className="fa-solid fa-crown text-xs"></i>
-                 </div>
-                 <span className="font-black text-slate-900 uppercase text-xs tracking-widest">Navigation</span>
+              <div className="flex items-center gap-3 text-[#cc0000]">
+                 <i className="fa-solid fa-crown text-lg"></i>
+                 <span className="font-black text-slate-900 uppercase text-xs tracking-widest">Overseer</span>
               </div>
               <button onClick={() => setIsMobileMenuOpen(false)} className="text-slate-300 hover:text-slate-600">
                 <i className="fa-solid fa-xmark text-xl"></i>
               </button>
             </div>
             
-            <div className="flex-1 p-4 space-y-2 overflow-y-auto">
+            <div className="flex-1 p-4 space-y-1.5 overflow-y-auto no-scrollbar">
               {navItems.map(tab => (
                 <button
                   key={tab}
                   onClick={() => handleTabChange(tab)}
                   className={`w-full flex items-center gap-4 px-6 py-4 rounded-2xl text-sm font-black transition-all uppercase tracking-widest ${activeTab === tab ? 'bg-red-50 text-[#cc0000]' : 'text-slate-400 hover:bg-slate-50 hover:text-slate-600'}`}
                 >
-                  <i className={`fa-solid ${tab === 'orders' ? 'fa-box' : tab === 'products' ? 'fa-utensils' : tab === 'logs' ? 'fa-list-check' : 'fa-user-gear'} w-5 text-center`}></i>
+                  <i className={`fa-solid ${tab === 'orders' ? 'fa-receipt' : tab === 'products' ? 'fa-boxes-stacked' : tab === 'logs' ? 'fa-list-check' : 'fa-users-gear'} w-6 text-center`}></i>
                   {tab}
                 </button>
               ))}
             </div>
 
-            <div className="p-6 border-t border-slate-100 bg-slate-50">
+            <div className="p-6 border-t border-slate-100 bg-slate-50/50">
                <div className="flex items-center gap-4 mb-4">
-                  <div className="w-10 h-10 rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-400">
-                    <i className="fa-solid fa-user"></i>
+                  <div className="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-slate-400">
+                    <i className="fa-solid fa-circle-user text-xl"></i>
                   </div>
                   <div>
-                    <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Active User</p>
+                    <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest leading-none mb-1">Signed in as</p>
                     <p className="text-xs font-bold text-slate-800">{currentAdmin.name}</p>
                   </div>
                </div>
                <button 
                 onClick={() => { setIsMobileMenuOpen(false); setShowLogoutConfirm(true); }}
-                className="w-full py-4 bg-white border border-slate-200 rounded-xl text-slate-400 font-black text-[10px] uppercase tracking-widest hover:text-[#cc0000] hover:border-[#cc0000] transition-all"
+                className="w-full py-4 bg-white border border-slate-200 rounded-xl text-[#cc0000] font-black text-[10px] uppercase tracking-widest shadow-sm hover:bg-red-50 transition-all"
                >
-                 Exit System
+                 Close Session
                </button>
             </div>
           </div>
         </div>
       </div>
 
-      <main className="flex-1 p-4 md:p-8 max-w-7xl mx-auto w-full space-y-8 overflow-y-auto">
-        
-        {/* Intelligence / Analytics Row */}
+      <main className="flex-1 p-4 md:p-8 max-w-7xl mx-auto w-full space-y-8">
         <section className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
           {[
             { label: 'Revenue', value: `${CURRENCY} ${stats.totalRevenue.toLocaleString()}`, icon: 'fa-money-bill-trend-up', color: 'text-emerald-600', bg: 'bg-emerald-50' },
-            { label: 'Total Orders', value: orders.length, icon: 'fa-box-open', color: 'text-blue-600', bg: 'bg-blue-50' },
+            { label: 'Orders Total', value: orders.length, icon: 'fa-box-open', color: 'text-blue-600', bg: 'bg-blue-50' },
             { label: 'Today', value: stats.todayOrders, icon: 'fa-calendar-day', color: 'text-indigo-600', bg: 'bg-indigo-50' },
             { label: 'Pending', value: stats.pendingOrders, icon: 'fa-clock', color: 'text-amber-600', bg: 'bg-amber-50' }
           ].map((card, i) => (
-            <div key={i} className="bg-white p-4 md:p-6 rounded-2xl md:rounded-[2rem] border border-slate-100 shadow-sm flex flex-col sm:flex-row items-center sm:items-center gap-4 text-center sm:text-left">
-              <div className={`w-10 h-10 md:w-14 md:h-14 ${card.bg} ${card.color} rounded-xl md:rounded-2xl flex items-center justify-center text-lg md:text-xl`}>
+            <div key={i} className="bg-white p-4 md:p-6 rounded-2xl md:rounded-[2rem] border border-slate-100 shadow-sm flex flex-col sm:flex-row items-center sm:items-center gap-4 text-center sm:text-left transition-transform hover:scale-[1.02]">
+              <div className={`w-10 h-10 md:w-14 md:h-14 ${card.bg} ${card.color} rounded-xl md:rounded-2xl flex items-center justify-center text-lg md:text-xl shadow-inner`}>
                 <i className={`fa-solid ${card.icon}`}></i>
               </div>
-              <div>
-                <p className="text-[8px] md:text-[10px] font-black text-slate-400 uppercase tracking-widest">{card.label}</p>
+              <div className="min-w-0 flex-1">
+                <p className="text-[8px] md:text-[10px] font-black text-slate-400 uppercase tracking-widest truncate">{card.label}</p>
                 <h3 className="text-sm md:text-xl font-black text-slate-900 truncate">{card.value}</h3>
               </div>
             </div>
           ))}
         </section>
 
-        {/* Tab Content */}
         {activeTab === 'orders' && (
           <div className="space-y-6 animate-in fade-in duration-300">
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-              <h2 className="text-2xl font-black text-slate-900 tracking-tight">Orders Registry</h2>
+              <h2 className="text-2xl font-black text-slate-900 tracking-tight">Active Registrations</h2>
               <div className="flex gap-1.5 overflow-x-auto no-scrollbar w-full sm:w-auto pb-2 sm:pb-0">
                 {(['all', 'pending', 'preparing', 'delivery', 'completed'] as const).map(s => (
                   <button key={s} onClick={() => setOrderFilter(s)} className={`px-3 py-2 rounded-lg text-[9px] font-black border transition-all uppercase tracking-tight whitespace-nowrap ${orderFilter === s ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-400 border-slate-200'}`}>
@@ -199,7 +191,7 @@ const AdminDashboard: React.FC<Props> = ({
               {filteredOrders.length === 0 ? (
                 <div className="bg-white py-16 rounded-3xl text-center border-2 border-dashed border-slate-100">
                   <i className="fa-solid fa-clipboard-list text-5xl text-slate-100 mb-4"></i>
-                  <h3 className="text-sm font-bold text-slate-400 uppercase tracking-widest">No orders in this category</h3>
+                  <h3 className="text-sm font-bold text-slate-400 uppercase tracking-widest">Registry Empty</h3>
                 </div>
               ) : (
                 filteredOrders.map(order => (
@@ -211,7 +203,7 @@ const AdminDashboard: React.FC<Props> = ({
                         </div>
                         <div>
                           <div className="flex items-center gap-2 mb-1">
-                            <h4 className="text-lg font-black text-slate-900">#{order.id}</h4>
+                            <h4 className="text-lg font-black text-slate-900 tracking-tighter">#{order.id}</h4>
                             <span className={`px-2 py-0.5 rounded-md text-[8px] font-black uppercase border ${getStatusColor(order.status)}`}>
                               {order.status}
                             </span>
@@ -230,7 +222,7 @@ const AdminDashboard: React.FC<Props> = ({
                     
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                       <div className="text-sm">
-                        <h5 className="text-[9px] font-black text-slate-400 uppercase mb-2 tracking-widest">Customer info</h5>
+                        <h5 className="text-[9px] font-black text-slate-400 uppercase mb-2 tracking-widest">Profile</h5>
                         <p className="font-bold text-slate-800">{order.details.name}</p>
                         <p className="text-[#cc0000] font-black text-xs">{order.details.phone}</p>
                         {order.details.method === 'delivery' && (
@@ -238,7 +230,7 @@ const AdminDashboard: React.FC<Props> = ({
                         )}
                       </div>
                       <div className="md:col-span-2">
-                         <h5 className="text-[9px] font-black text-slate-400 uppercase mb-2 tracking-widest">Bill breakdown</h5>
+                         <h5 className="text-[9px] font-black text-slate-400 uppercase mb-2 tracking-widest">Inventory List</h5>
                          <div className="space-y-2">
                             {order.items.map((it, i) => (
                               <div key={i} className="flex justify-between items-center text-xs">
@@ -247,7 +239,7 @@ const AdminDashboard: React.FC<Props> = ({
                               </div>
                             ))}
                             <div className="pt-4 border-t border-slate-100 flex justify-between items-end">
-                               <p className="text-sm font-black text-[#cc0000] uppercase tracking-tighter">Total: {CURRENCY} {order.total.toLocaleString()}</p>
+                               <p className="text-sm font-black text-[#cc0000] uppercase tracking-tighter">TOTAL BILL: {CURRENCY} {order.total.toLocaleString()}</p>
                             </div>
                          </div>
                       </div>
@@ -262,23 +254,23 @@ const AdminDashboard: React.FC<Props> = ({
         {activeTab === 'products' && (
           <div className="space-y-6 animate-in fade-in duration-300">
             <div className="flex justify-between items-center">
-              <h2 className="text-2xl font-black text-slate-900 tracking-tight">Inventory</h2>
+              <h2 className="text-2xl font-black text-slate-900 tracking-tight">Menu Inventory</h2>
               <button 
                 onClick={() => { setEditingProduct(null); setShowAddProduct(true); }}
                 className="px-4 py-2.5 bg-[#cc0000] text-white rounded-xl font-black text-[10px] uppercase tracking-widest shadow-lg active:scale-95 transition-all flex items-center gap-2"
               >
-                <i className="fa-solid fa-plus"></i> Add Item
+                <i className="fa-solid fa-plus"></i> New Product
               </button>
             </div>
 
-            <div className="bg-white rounded-3xl border border-slate-100 shadow-sm overflow-x-auto">
+            <div className="bg-white rounded-3xl border border-slate-100 shadow-sm overflow-x-auto no-scrollbar">
                <table className="w-full text-left">
                   <thead className="bg-slate-50 border-b border-slate-100">
                     <tr>
-                      <th className="px-6 py-4 text-[9px] font-black text-slate-400 uppercase tracking-widest">Product</th>
-                      <th className="px-6 py-4 text-[9px] font-black text-slate-400 uppercase tracking-widest text-center">Category</th>
+                      <th className="px-6 py-4 text-[9px] font-black text-slate-400 uppercase tracking-widest">Label</th>
+                      <th className="px-6 py-4 text-[9px] font-black text-slate-400 uppercase tracking-widest text-center">Type</th>
                       <th className="px-6 py-4 text-[9px] font-black text-slate-400 uppercase tracking-widest text-center">Price</th>
-                      <th className="px-6 py-4 text-[9px] font-black text-slate-400 uppercase tracking-widest text-right">Action</th>
+                      <th className="px-6 py-4 text-[9px] font-black text-slate-400 uppercase tracking-widest text-right">Edit</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-50">
@@ -287,7 +279,7 @@ const AdminDashboard: React.FC<Props> = ({
                         <td className="px-6 py-4">
                            <div className="flex items-center gap-3">
                               <img src={p.image} className="w-10 h-10 rounded-lg object-cover border border-slate-100 shadow-sm" />
-                              <span className="font-bold text-slate-800 text-xs sm:text-sm">{p.name}</span>
+                              <span className="font-bold text-slate-800 text-xs sm:text-sm truncate max-w-[120px]">{p.name}</span>
                            </div>
                         </td>
                         <td className="px-6 py-4 text-center">
@@ -299,7 +291,7 @@ const AdminDashboard: React.FC<Props> = ({
                               <button onClick={() => { setEditingProduct(p); setShowAddProduct(true); }} className="w-8 h-8 rounded-lg bg-slate-50 text-slate-400 hover:text-indigo-600 transition-colors flex items-center justify-center">
                                 <i className="fa-solid fa-pen text-[10px]"></i>
                               </button>
-                              <button onClick={() => { if(confirm('Are you sure?')) onDeleteProduct(p.id); }} className="w-8 h-8 rounded-lg bg-slate-50 text-slate-400 hover:text-[#cc0000] transition-colors flex items-center justify-center">
+                              <button onClick={() => { if(confirm('Remove this product?')) onDeleteProduct(p.id); }} className="w-8 h-8 rounded-lg bg-slate-50 text-slate-400 hover:text-[#cc0000] transition-colors flex items-center justify-center">
                                 <i className="fa-solid fa-trash text-[10px]"></i>
                               </button>
                            </div>
@@ -314,29 +306,28 @@ const AdminDashboard: React.FC<Props> = ({
 
         {activeTab === 'logs' && currentAdmin.role === 'super' && (
           <div className="space-y-6 animate-in fade-in duration-300">
-            <h2 className="text-2xl font-black text-slate-900 tracking-tight">System Activity</h2>
+            <h2 className="text-2xl font-black text-slate-900 tracking-tight">Activity History</h2>
             <div className="bg-white rounded-3xl border border-slate-100 shadow-sm overflow-hidden">
                <div className="divide-y divide-slate-50">
                  {activities.length === 0 ? (
                    <div className="p-24 text-center">
-                      <div className="w-20 h-20 bg-slate-50 rounded-full flex items-center justify-center mx-auto mb-6">
-                        <i className="fa-solid fa-bolt-lightning text-slate-200 text-3xl"></i>
+                      <div className="w-16 h-16 bg-slate-50 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <i className="fa-solid fa-database text-slate-200 text-2xl"></i>
                       </div>
-                      <h3 className="text-slate-800 font-bold mb-1">No activities recorded</h3>
-                      <p className="text-slate-400 text-sm">System events will appear here as they happen.</p>
+                      <p className="text-slate-400 text-xs font-bold uppercase tracking-widest">No logs yet</p>
                    </div>
                  ) : (
                    activities.map(log => (
                      <div key={log.id} className="p-6 flex items-start gap-5 hover:bg-slate-50 transition-colors group">
-                        <div className="w-10 h-10 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-400 group-hover:text-[#cc0000] transition-colors">
+                        <div className="w-10 h-10 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-300 group-hover:text-[#cc0000] transition-colors">
                            <i className="fa-solid fa-clock-rotate-left text-xs"></i>
                         </div>
-                        <div className="flex-1">
+                        <div className="flex-1 min-w-0">
                            <div className="flex justify-between items-start mb-1">
-                              <p className="text-sm font-bold text-slate-800">{log.action}</p>
-                              <span className="text-[10px] font-black text-slate-300 uppercase tracking-widest">{new Date(log.timestamp).toLocaleTimeString()}</span>
+                              <p className="text-sm font-bold text-slate-800 truncate pr-4">{log.action}</p>
+                              <span className="text-[10px] font-black text-slate-300 uppercase tracking-widest whitespace-nowrap">{new Date(log.timestamp).toLocaleTimeString()}</span>
                            </div>
-                           <p className="text-xs text-slate-500">By <span className="font-black text-slate-900">{log.adminName}</span> • REF: {log.targetId}</p>
+                           <p className="text-xs text-slate-500">By <span className="font-black text-slate-900">{log.adminName}</span> • ID: {log.targetId}</p>
                         </div>
                      </div>
                    ))
@@ -349,25 +340,25 @@ const AdminDashboard: React.FC<Props> = ({
         {activeTab === 'admins' && currentAdmin.role === 'super' && (
           <div className="space-y-6 animate-in fade-in duration-300">
             <div className="flex justify-between items-center">
-              <h2 className="text-2xl font-black text-slate-900 tracking-tight">Staff Management</h2>
+              <h2 className="text-2xl font-black text-slate-900 tracking-tight">Staffing</h2>
               <button 
-                onClick={() => alert('Invite system under construction.')}
+                onClick={() => alert('New admin registration coming soon.')}
                 className="px-4 py-2.5 bg-slate-900 text-white rounded-xl font-black text-[10px] uppercase tracking-widest shadow-lg active:scale-95 transition-all flex items-center gap-2"
               >
-                <i className="fa-solid fa-plus"></i> New Staff
+                <i className="fa-solid fa-user-plus"></i> Add Admin
               </button>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {admins.map(admin => (
-                <div key={admin.id} className="bg-white rounded-3xl p-6 border border-slate-100 shadow-sm hover:shadow-md transition-all flex flex-col items-center text-center">
+                <div key={admin.id} className="bg-white rounded-3xl p-6 border border-slate-100 shadow-sm flex flex-col items-center text-center">
                    <div className={`w-16 h-16 rounded-2xl flex items-center justify-center text-white shadow-xl mb-4 ${admin.role === 'super' ? 'bg-[#cc0000]' : 'bg-slate-800'}`}>
-                      <i className={`fa-solid ${admin.role === 'super' ? 'fa-shield-halved' : 'fa-user-tie'} text-2xl`}></i>
+                      <i className={`fa-solid ${admin.role === 'super' ? 'fa-shield-heart' : 'fa-user-gear'} text-2xl`}></i>
                    </div>
                    <h4 className="font-black text-slate-900 tracking-tight mb-1">{admin.name}</h4>
-                   <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-4">@{admin.username}</p>
-                   <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-slate-50 border border-slate-100 text-[9px] font-black uppercase text-slate-500">
+                   <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-4">@{admin.username}</p>
+                   <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-slate-50 border border-slate-100 text-[9px] font-black uppercase text-slate-400">
                       <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></div>
-                      {admin.role} ROLE
+                      {admin.role}
                    </div>
                 </div>
               ))}
@@ -376,7 +367,6 @@ const AdminDashboard: React.FC<Props> = ({
         )}
       </main>
 
-      {/* 3. PREMIUM LOGOUT MODAL */}
       {showLogoutConfirm && (
         <div className="fixed inset-0 z-[200] flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-slate-900/40 backdrop-blur-sm" onClick={() => setShowLogoutConfirm(false)} />
@@ -384,17 +374,16 @@ const AdminDashboard: React.FC<Props> = ({
              <div className="w-16 h-16 bg-red-50 text-[#cc0000] rounded-2xl flex items-center justify-center mx-auto mb-6">
                 <i className="fa-solid fa-power-off text-2xl"></i>
              </div>
-             <h3 className="text-xl font-black text-slate-900 mb-2">Logout System</h3>
-             <p className="text-slate-400 text-sm mb-8 font-medium">Safe passage home? Ensure all orders are updated.</p>
+             <h3 className="text-xl font-black text-slate-900 mb-2 tracking-tighter">Exit Overseer?</h3>
+             <p className="text-slate-400 text-sm mb-8 font-medium">Safe passage home? Ensure all registries are updated.</p>
              <div className="flex flex-col gap-2">
-                <button onClick={onLogout} className="w-full py-4 bg-[#cc0000] text-white rounded-xl font-black text-sm shadow-lg active:scale-95 transition-all">Yes, Sign Out</button>
-                <button onClick={() => setShowLogoutConfirm(false)} className="w-full py-4 text-slate-400 font-bold hover:text-slate-600 text-xs">Return to Dashboard</button>
+                <button onClick={onLogout} className="w-full py-4 bg-[#cc0000] text-white rounded-xl font-black text-sm shadow-lg active:scale-95 transition-all">Yes, Logout</button>
+                <button onClick={() => setShowLogoutConfirm(false)} className="w-full py-4 text-slate-400 font-bold hover:text-slate-600 text-xs">Stay Online</button>
              </div>
           </div>
         </div>
       )}
 
-      {/* Add / Edit Product Modal */}
       {showAddProduct && (
         <div className="fixed inset-0 z-[200] flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-slate-900/60 backdrop-blur-md" onClick={() => setShowAddProduct(false)} />
@@ -416,8 +405,8 @@ const AdminDashboard: React.FC<Props> = ({
                setShowAddProduct(false);
              }}>
                 <div className="space-y-1.5">
-                   <label className="text-[9px] font-black text-slate-400 uppercase tracking-widest ml-1">Product Title</label>
-                   <input required name="pname" defaultValue={editingProduct?.name} type="text" className="w-full p-4 rounded-xl bg-slate-50 border border-slate-100 font-bold focus:border-[#cc0000] outline-none text-sm" placeholder="e.g. Red Velvet Royale" />
+                   <label className="text-[9px] font-black text-slate-400 uppercase tracking-widest ml-1">Title</label>
+                   <input required name="pname" defaultValue={editingProduct?.name} type="text" className="w-full p-4 rounded-xl bg-slate-50 border border-slate-100 font-bold focus:border-[#cc0000] outline-none text-sm" />
                 </div>
                 
                 <div className="grid grid-cols-2 gap-4">
@@ -428,25 +417,25 @@ const AdminDashboard: React.FC<Props> = ({
                     </select>
                   </div>
                   <div className="space-y-1.5">
-                    <label className="text-[9px] font-black text-slate-400 uppercase tracking-widest ml-1">Price ({CURRENCY})</label>
+                    <label className="text-[9px] font-black text-slate-400 uppercase tracking-widest ml-1">Price</label>
                     <input required name="pprice" defaultValue={editingProduct?.price} type="number" className="w-full p-4 rounded-xl bg-slate-50 border border-slate-100 font-bold focus:border-[#cc0000] outline-none text-sm" />
                   </div>
                 </div>
 
                 <div className="space-y-1.5">
-                   <label className="text-[9px] font-black text-slate-400 uppercase tracking-widest ml-1">Direct Image URL</label>
-                   <input required name="pimg" defaultValue={editingProduct?.image} type="text" className="w-full p-4 rounded-xl bg-slate-50 border border-slate-100 font-bold focus:border-[#cc0000] outline-none text-sm" placeholder="https://..." />
+                   <label className="text-[9px] font-black text-slate-400 uppercase tracking-widest ml-1">Image Link</label>
+                   <input required name="pimg" defaultValue={editingProduct?.image} type="text" className="w-full p-4 rounded-xl bg-slate-50 border border-slate-100 font-bold focus:border-[#cc0000] outline-none text-sm" />
                 </div>
 
                 <div className="space-y-1.5">
-                   <label className="text-[9px] font-black text-slate-400 uppercase tracking-widest ml-1">Menu Description</label>
-                   <textarea required name="pdesc" defaultValue={editingProduct?.description} rows={3} className="w-full p-4 rounded-xl bg-slate-50 border border-slate-100 font-bold focus:border-[#cc0000] outline-none resize-none text-sm" placeholder="Ingredients and special notes..."></textarea>
+                   <label className="text-[9px] font-black text-slate-400 uppercase tracking-widest ml-1">Brief Info</label>
+                   <textarea required name="pdesc" defaultValue={editingProduct?.description} rows={3} className="w-full p-4 rounded-xl bg-slate-50 border border-slate-100 font-bold focus:border-[#cc0000] outline-none resize-none text-sm"></textarea>
                 </div>
 
                 <div className="flex gap-4 pt-4">
                    <button type="button" onClick={() => setShowAddProduct(false)} className="flex-1 py-4 font-bold text-slate-400 text-xs">Discard</button>
                    <button type="submit" className="flex-[2] py-4 bg-slate-900 text-white rounded-xl font-black text-sm shadow-xl active:scale-95 transition-all">
-                     {editingProduct ? 'Update Inventory' : 'Publish Product'}
+                     {editingProduct ? 'Update Product' : 'Add to Menu'}
                    </button>
                 </div>
              </form>
